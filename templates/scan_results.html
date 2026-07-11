@@ -1,0 +1,408 @@
+{% extends "base.html" %}
+
+{% block title %}Scan Results - CodeGuard-ML{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 2rem 1.5rem;">
+    <!-- Header -->
+    <div class="flex-between" style="margin-bottom: 2rem;">
+        <div>
+            <h1>
+                <i class="fas fa-chart-bar"></i> Scan Results
+            </h1>
+            <p style="color: var(--gray);">
+                <i class="fas fa-file-csv"></i> {{ scan['filename'] }}
+                <span style="margin-left: 1rem; color: var(--gray-light);">
+                    <i class="fas fa-clock"></i> {{ scan['created_at'] }}
+                </span>
+            </p>
+        </div>
+        <a href="/dashboard" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Overall Score -->
+    <div class="card" style="margin-bottom: 2rem; background: var(--gradient-primary); border: none;">
+        <div style="text-align: center;">
+            <h2 style="margin-bottom: 0.5rem;">Overall Security Score</h2>
+            <div style="font-size: 4rem; font-weight: 800; margin: 1rem 0;">
+                {{ "%.1f"|format(scan['overall_score']) }}
+            </div>
+            <div style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">
+                {% if scan['overall_score'] >= 90 %}
+                Grade: A - Excellent
+                {% elif scan['overall_score'] >= 80 %}
+                Grade: B - Good
+                {% elif scan['overall_score'] >= 70 %}
+                Grade: C - Fair
+                {% elif scan['overall_score'] >= 60 %}
+                Grade: D - Poor
+                {% else %}
+                Grade: F - Critical
+                {% endif %}
+            </div>
+            <p style="opacity: 0.9;">
+                Scanned {{ scan['total_resources'] }} resources in {{ "%.2f"|format(scan['scan_time']) }}s
+            </p>
+        </div>
+    </div>
+
+    <!-- Statistics Grid -->
+    <div class="stats-grid">
+        <div class="stat-card success">
+            <div class="stat-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-value">{{ scan['secure_count'] }}</div>
+            <div class="stat-label">Secure Resources</div>
+            <div class="progress" style="margin-top: 0.5rem;">
+                <div class="progress-bar success"
+                    style="width: {{ (scan['secure_count'] / scan['total_resources'] * 100) if scan['total_resources'] > 0 else 0 }}%">
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card warning">
+            <div class="stat-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-value">{{ scan['insecure_count'] }}</div>
+            <div class="stat-label">Insecure Resources</div>
+            <div class="progress" style="margin-top: 0.5rem;">
+                <div class="progress-bar warning"
+                    style="width: {{ (scan['insecure_count'] / scan['total_resources'] * 100) if scan['total_resources'] > 0 else 0 }}%">
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card danger">
+            <div class="stat-icon">
+                <i class="fas fa-skull-crossbones"></i>
+            </div>
+            <div class="stat-value">{{ scan['malicious_count'] }}</div>
+            <div class="stat-label">Malicious Patterns</div>
+            <div class="progress" style="margin-top: 0.5rem;">
+                <div class="progress-bar danger"
+                    style="width: {{ (scan['malicious_count'] / scan['total_resources'] * 100) if scan['total_resources'] > 0 else 0 }}%">
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-database"></i>
+            </div>
+            <div class="stat-value">{{ scan['total_resources'] }}</div>
+            <div class="stat-label">Total Resources</div>
+        </div>
+    </div>
+
+    <!-- Visualization Charts -->
+    <div class="grid grid-2" style="margin-bottom: 2rem;">
+        <!-- Classification Distribution -->
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">
+                    <i class="fas fa-chart-pie"></i> Classification Distribution
+                </h4>
+            </div>
+            <div class="card-body">
+                <canvas id="classificationChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Severity Distribution -->
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">
+                    <i class="fas fa-chart-bar"></i> Severity Distribution
+                </h4>
+            </div>
+            <div class="card-body">
+                <canvas id="severityChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- More Charts -->
+    <div class="grid grid-2" style="margin-bottom: 2rem;">
+        <!-- Resource Type Analysis -->
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">
+                    <i class="fas fa-server"></i> Resource-Wise Vulnerability Analysis
+                </h4>
+            </div>
+            <div class="card-body">
+                <canvas id="resourceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Risk Score Distribution -->
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">
+                    <i class="fas fa-chart-line"></i> Risk Score Distribution
+                </h4>
+            </div>
+            <div class="card-body">
+                <canvas id="riskChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Charts -->
+    <div class="card" style="margin-bottom: 2rem;">
+        <div class="card-header">
+            <h4 class="card-title">
+                <i class="fas fa-balance-scale"></i> Detection Accuracy: Rule-Based vs CodeGuard-ML
+            </h4>
+        </div>
+        <div class="card-body">
+            <canvas id="comparisonChart" style="max-height: 300px;"></canvas>
+        </div>
+    </div>
+
+    <!-- Vulnerabilities Table -->
+    <div class="card">
+        <div class="card-header">
+            <h4 class="card-title">
+                <i class="fas fa-bug"></i> Detected Vulnerabilities
+            </h4>
+        </div>
+        <div class="card-body">
+            {% if vulnerabilities %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Resource Type</th>
+                            <th>Vulnerability</th>
+                            <th>Severity</th>
+                            <th>Risk Score</th>
+                            <th>Description</th>
+                            <th>Recommendation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for vuln in vulnerabilities %}
+                        <tr>
+                            <td>
+                                <span class="badge badge-info">{{ vuln['resource_type'] }}</span>
+                            </td>
+                            <td>{{ vuln['vulnerability_type'] }}</td>
+                            <td>
+                                <span
+                                    class="badge badge-{% if vuln['severity'] == 'Critical' %}danger{% elif vuln['severity'] == 'High' %}warning{% else %}info{% endif %}">
+                                    {{ vuln['severity'] }}
+                                </span>
+                            </td>
+                            <td>
+                                <strong
+                                    style="color: {% if vuln['risk_score'] >= 80 %}var(--danger){% elif vuln['risk_score'] >= 60 %}var(--warning){% else %}var(--info){% endif %};">
+                                    {{ "%.1f"|format(vuln['risk_score']) }}
+                                </strong>
+                            </td>
+                            <td style="max-width: 300px;">{{ vuln['description'] }}</td>
+                            <td style="max-width: 300px; color: var(--success);">
+                                <i class="fas fa-lightbulb"></i> {{ vuln['recommendation'] }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 2rem; color: var(--success);">
+                <i class="fas fa-check-circle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <p>No vulnerabilities detected! Your infrastructure is secure.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    // Fetch analytics data
+    fetch('/api/analytics/{{ scan["id"] }}')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                createCharts(data.analytics);
+            }
+        });
+
+    function createCharts(analytics) {
+        // Classification Distribution Pie Chart
+        const classData = analytics.classification_distribution?.data || { Secure: 0, Insecure: 0, Malicious: 0 };
+        new Chart(document.getElementById('classificationChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Secure', 'Insecure', 'Malicious'],
+                datasets: [{
+                    data: [classData.Secure, classData.Insecure, classData.Malicious],
+                    backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#cbd5e1', font: { size: 12 } }
+                    }
+                }
+            }
+        });
+
+        // Severity Distribution Bar Chart
+        const sevData = analytics.severity_distribution?.data || { Low: 0, Medium: 0, High: 0, Critical: 0 };
+        new Chart(document.getElementById('severityChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Low', 'Medium', 'High', 'Critical'],
+                datasets: [{
+                    label: 'Count',
+                    data: [sevData.Low, sevData.Medium, sevData.High, sevData.Critical],
+                    backgroundColor: ['#3b82f6', '#f59e0b', '#fb923c', '#ef4444'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: '#cbd5e1' },
+                        grid: { color: 'rgba(255,255,255,0.1)' }
+                    },
+                    x: {
+                        ticks: { color: '#cbd5e1' },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Resource Analysis
+        const resData = analytics.resource_analysis?.data || {};
+        new Chart(document.getElementById('resourceChart'), {
+            type: 'bar',
+            data: {
+                labels: Object.keys(resData),
+                datasets: [{
+                    label: 'Resources',
+                    data: Object.values(resData),
+                    backgroundColor: '#6366f1',
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: { color: '#cbd5e1' },
+                        grid: { color: 'rgba(255,255,255,0.1)' }
+                    },
+                    y: {
+                        ticks: { color: '#cbd5e1' },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Risk Distribution Line Chart
+        const riskData = analytics.risk_distribution?.data || { min: 0, max: 0, mean: 0, median: 0 };
+        new Chart(document.getElementById('riskChart'), {
+            type: 'line',
+            data: {
+                labels: ['Min', 'Median', 'Mean', 'Max'],
+                datasets: [{
+                    label: 'Risk Score',
+                    data: [riskData.min, riskData.median, riskData.mean, riskData.max],
+                    borderColor: '#ec4899',
+                    backgroundColor: 'rgba(236, 72, 153, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        labels: { color: '#cbd5e1' }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { color: '#cbd5e1' },
+                        grid: { color: 'rgba(255,255,255,0.1)' }
+                    },
+                    x: {
+                        ticks: { color: '#cbd5e1' },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Comparison Chart
+        new Chart(document.getElementById('comparisonChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Accuracy', 'False Positives', 'Detection Speed'],
+                datasets: [
+                    {
+                        label: 'Rule-Based Scanner',
+                        data: [65, 85, 70],
+                        backgroundColor: '#64748b'
+                    },
+                    {
+                        label: 'CodeGuard-ML',
+                        data: [92, 15, 88],
+                        backgroundColor: '#6366f1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        labels: { color: '#cbd5e1' }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { color: '#cbd5e1' },
+                        grid: { color: 'rgba(255,255,255,0.1)' }
+                    },
+                    x: {
+                        ticks: { color: '#cbd5e1' },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}

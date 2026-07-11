@@ -1,0 +1,21 @@
+resource_type,resource_name,port,cidr,encryption,public_access,admin_permissions,mfa_enabled,logging_enabled,versioning_enabled,protocol,action,description
+security_group,web-sg,80,0.0.0.0/0,false,true,false,false,true,false,http,allow,Web server security group
+security_group,ssh-sg,22,0.0.0.0/0,false,true,false,false,true,false,tcp,allow,SSH access from anywhere
+security_group,rdp-sg,3389,0.0.0.0/0,false,true,false,false,false,false,tcp,allow,RDP access from anywhere
+storage,public-bucket,,,false,true,false,false,false,false,http,,Public S3 bucket
+storage,private-bucket,,,true,false,false,false,true,true,https,,Private encrypted bucket
+database,prod-db,3306,10.0.0.0/16,false,false,false,false,true,false,tcp,,Production database
+database,secure-db,5432,10.0.0.0/16,true,false,false,true,true,true,tcp,,Secure database with encryption
+iam,admin-role,,,,,true,false,,,,,Admin role with full access
+iam,user-role,,,,,false,true,,,,,Regular user role
+compute,web-server,443,0.0.0.0/0,true,true,false,false,true,false,https,,Web server instance
+compute,app-server,8080,10.0.0.0/16,true,false,false,false,true,false,https,,Application server
+network,public-subnet,,,,,true,,,,,allow,Public subnet
+network,private-subnet,,,,,false,,,,,deny,Private subnet
+load_balancer,public-lb,443,0.0.0.0/0,true,true,false,false,true,false,https,,Public load balancer
+lambda,api-function,,,true,true,false,false,true,false,https,,Serverless API function
+storage,backup-bucket,,,true,false,false,false,true,true,https,,Backup storage bucket
+security_group,db-sg,3306,10.0.0.0/24,false,false,false,false,true,false,tcp,allow,Database security group
+iam,service-account,,,,,true,false,,,,,Service account with admin access
+compute,bastion-host,22,203.0.113.0/24,true,false,false,true,true,false,tcp,,Bastion host with restricted access
+storage,logs-bucket,,,true,false,false,false,true,true,https,,Centralized logging bucket

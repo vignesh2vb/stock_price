@@ -1,0 +1,6 @@
+resource_type,resource_name,port,cidr,encryption,public_access,admin_permissions,mfa_enabled,logging_enabled,versioning_enabled,protocol,action,description
+security_group,danger-sg,22,0.0.0.0/0,false,true,false,false,false,false,tcp,allow,Critical: SSH open to world
+database,secure-rds,5432,10.0.0.0/24,true,false,false,true,true,true,tcp,allow,Secure Encrypted Database
+storage,leaky-bucket,,,false,true,false,false,false,false,http,allow,Public unencrypted bucket
+iam,super-admin,,,,,true,false,,,,,Admin role without MFA
+compute,app-worker,443,172.16.0.0/16,true,false,false,true,true,false,https,allow,Private application server

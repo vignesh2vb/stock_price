@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - CodeGuard-ML{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 4rem 1.5rem;">
+    <!-- Hero Section -->
+    <div class="text-center fade-in" style="margin-bottom: 4rem;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">
+            <i class="fas fa-shield-alt"
+                style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+        </div>
+        <h1
+            style="font-size: 3.5rem; margin-bottom: 1rem; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            CodeGuard-ML
+        </h1>
+        <p style="font-size: 1.5rem; color: var(--gray-light); max-width: 800px; margin: 0 auto 2rem;">
+            AI-Powered Detection of Malicious Patterns in Infrastructure-as-Code
+        </p>
+        <p style="color: var(--gray); max-width: 900px; margin: 0 auto 3rem; font-size: 1.1rem;">
+            Scan your IaC files with advanced machine learning models to detect security vulnerabilities,
+            misconfigurations, and malicious patterns before deployment.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="/register" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                <i class="fas fa-rocket"></i> Get Started
+            </a>
+            <a href="/login" class="btn btn-outline" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+        </div>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="grid grid-3" style="margin-bottom: 4rem;">
+        <div class="card fade-in" style="animation-delay: 0.1s;">
+            <div class="stat-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--primary);">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h3>AI-Powered Detection</h3>
+            <p style="color: var(--gray-light);">
+                Uses Random Forest, XGBoost, and Isolation Forest models to detect known and unknown security threats
+                with high accuracy.
+            </p>
+        </div>
+
+        <div class="card fade-in" style="animation-delay: 0.2s;">
+            <div class="stat-icon success" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">
+                <i class="fas fa-search"></i>
+            </div>
+            <h3>Pattern Recognition</h3>
+            <p style="color: var(--gray-light);">
+                Identifies open security groups, hardcoded secrets, over-privileged IAM roles, and other critical
+                vulnerabilities.
+            </p>
+        </div>
+
+        <div class="card fade-in" style="animation-delay: 0.3s;">
+            <div class="stat-icon warning" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Risk Scoring</h3>
+            <p style="color: var(--gray-light);">
+                Assigns intelligent risk scores (0-100) with severity classification and actionable recommendations.
+            </p>
+        </div>
+
+        <div class="card fade-in" style="animation-delay: 0.4s;">
+            <div class="stat-icon danger" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">
+                <i class="fas fa-shield-virus"></i>
+            </div>
+            <h3>Malicious Pattern Detection</h3>
+            <p style="color: var(--gray-light);">
+                Detects complex attack patterns including SSH/RDP exposure, public storage, and disabled encryption.
+            </p>
+        </div>
+
+        <div class="card fade-in" style="animation-delay: 0.5s;">
+            <div class="stat-icon" style="background: rgba(236, 72, 153, 0.1); color: var(--secondary);">
+                <i class="fas fa-chart-bar"></i>
+            </div>
+            <h3>Advanced Analytics</h3>
+            <p style="color: var(--gray-light);">
+                Comprehensive reports with interactive graphs showing vulnerability distribution, severity trends, and
+                performance metrics.
+            </p>
+        </div>
+
+        <div class="card fade-in" style="animation-delay: 0.6s;">
+            <div class="stat-icon" style="background: rgba(59, 130, 246, 0.1); color: var(--info);">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h3>Fast Scanning</h3>
+            <p style="color: var(--gray-light);">
+                Optimized ML models provide rapid scanning with low false positive rates compared to rule-based tools.
+            </p>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="card" style="margin-bottom: 4rem;">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-cogs"></i> How It Works
+            </h2>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-2">
+                <div>
+                    <h4 style="color: var(--primary-light); margin-bottom: 1rem;">
+                        <i class="fas fa-upload"></i> 1. Upload IaC File
+                    </h4>
+                    <p style="color: var(--gray-light);">
+                        Upload your Infrastructure-as-Code CSV file containing cloud resource configurations.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: var(--primary-light); margin-bottom: 1rem;">
+                        <i class="fas fa-microchip"></i> 2. AI Analysis
+                    </h4>
+                    <p style="color: var(--gray-light);">
+                        Our ML models analyze patterns using ensemble learning with Random Forest, XGBoost, and
+                        Isolation Forest.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: var(--primary-light); margin-bottom: 1rem;">
+                        <i class="fas fa-exclamation-triangle"></i> 3. Threat Detection
+                    </h4>
+                    <p style="color: var(--gray-light);">
+                        Identifies security vulnerabilities, misconfigurations, and malicious patterns with confidence
+                        scores.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: var(--primary-light); margin-bottom: 1rem;">
+                        <i class="fas fa-file-alt"></i> 4. Detailed Reports
+                    </h4>
+                    <p style="color: var(--gray-light);">
+                        Get comprehensive security reports with risk scores, severity levels, and actionable
+                        recommendations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Threats Detected -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">
+                <i class="fas fa-bug"></i> Security Threats Detected
+            </h2>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-2">
+                <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1rem;">
+                    <i class="fas fa-times-circle" style="color: var(--danger); font-size: 1.5rem;"></i>
+                    <div>
+                        <h5 style="color: var(--light);">Open Security Groups (0.0.0.0/0)</h5>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Unrestricted network access from anywhere</p>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1rem;">
+                    <i class="fas fa-times-circle" style="color: var(--danger); font-size: 1.5rem;"></i>
+                    <div>
+                        <h5 style="color: var(--light);">SSH/RDP Exposure</h5>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Critical ports open to the internet</p>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1rem;">
+                    <i class="fas fa-times-circle" style="color: var(--danger); font-size: 1.5rem;"></i>
+                    <div>
+                        <h5 style="color: var(--light);">Hardcoded Secrets</h5>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Passwords and keys in configuration files</p>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1rem;">
+                    <i class="fas fa-times-circle" style="color: var(--danger); font-size: 1.5rem;"></i>
+                    <div>
+                        <h5 style="color: var(--light);">Public Storage Buckets</h5>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Publicly accessible data storage</p>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1rem;">
+                    <i class="fas fa-times-circle" style="color: var(--danger); font-size: 1.5rem;"></i>
+                    <div>
+                        <h5 style="color: var(--light);">Disabled Encryption</h5>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Data at rest without encryption</p>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1rem;">
+                    <i class="fas fa-times-circle" style="color: var(--danger); font-size: 1.5rem;"></i>
+                    <div>
+                        <h5 style="color: var(--light);">Over-Privileged IAM Roles</h5>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Admin permissions and wildcard access</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
