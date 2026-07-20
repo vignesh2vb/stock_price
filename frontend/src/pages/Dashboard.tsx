@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, 
@@ -6,13 +6,12 @@ import {
 } from 'recharts';
 import { 
   MessageSquare, 
-  ArrowRight, 
-  Brain, 
   ShieldCheck, 
   Database,
   Layers,
   Activity,
-  PlusCircle
+  PlusCircle,
+  ArrowRight
 } from 'lucide-react';
 
 interface PredictionLog {

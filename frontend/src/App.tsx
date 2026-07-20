@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import axios from 'axios';
 import { 
   LayoutDashboard, 
@@ -11,18 +11,15 @@ import {
   Lock, 
   Mail,
   RefreshCw,
-  Sun,
-  Moon,
-  ChevronRight,
-  TrendingDown
+  ChevronRight
 } from 'lucide-react';
 
 // Pages / Components
-import Dashboard from './pages/Dashboard';
-import LivePredict from './pages/LivePredict';
-import DatasetTrain from './pages/DatasetTrain';
-import Analytics from './pages/Analytics';
-import Settings from './pages/Settings';
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const LivePredict = lazy(() => import('./pages/LivePredict'));
+const DatasetTrain = lazy(() => import('./pages/DatasetTrain'));
+const Analytics = lazy(() => import('./pages/Analytics'));
+const Settings = lazy(() => import('./pages/Settings'));
 
 // Set Axios Base URL
 axios.defaults.baseURL = 'http://localhost:5000';
@@ -36,7 +33,7 @@ interface UserProfile {
 export default function App() {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [currentView, setCurrentView] = useState<string>('dashboard');
-  const [darkMode, setDarkMode] = useState<boolean>(false);
+  const [darkMode] = useState<boolean>(false);
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   
   // Auth Form State
@@ -247,20 +244,28 @@ export default function App() {
 
   // Render Sub-Views
   const renderView = () => {
-    switch (currentView) {
-      case 'dashboard':
-        return <Dashboard user={user} setView={setCurrentView} />;
-      case 'predict':
-        return <LivePredict user={user} />;
-      case 'train':
-        return <DatasetTrain user={user} />;
-      case 'analytics':
-        return <Analytics />;
-      case 'settings':
-        return <Settings user={user} onLogout={handleLogout} />;
-      default:
-        return <Dashboard user={user} setView={setCurrentView} />;
-    }
+    const pageContent = () => {
+      switch (currentView) {
+        case 'dashboard':
+          return <Dashboard user={user} setView={setCurrentView} />;
+        case 'predict':
+          return <LivePredict user={user} />;
+        case 'train':
+          return <DatasetTrain user={user} />;
+        case 'analytics':
+          return <Analytics />;
+        case 'settings':
+          return <Settings user={user} onLogout={handleLogout} />;
+        default:
+          return <Dashboard user={user} setView={setCurrentView} />;
+      }
+    };
+
+    return (
+      <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading view...</div>}>
+        {pageContent()}
+      </Suspense>
+    );
   };
 
   return (

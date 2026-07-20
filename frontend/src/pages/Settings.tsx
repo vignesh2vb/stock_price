@@ -1,10 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import axios from 'axios';
 import { 
-  User, 
   Trash2, 
   Server, 
-  ShieldCheck, 
   LogOut,
   Check
 } from 'lucide-react';

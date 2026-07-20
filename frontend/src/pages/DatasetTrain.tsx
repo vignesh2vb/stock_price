@@ -7,7 +7,8 @@ import {
   Sliders, 
   Play,
   FileSpreadsheet,
-  AlertCircle
+  AlertCircle,
+  Brain
 } from 'lucide-react';
 
 interface SampleRow {
@@ -26,6 +27,7 @@ interface DatasetTrainProps {
 }
 
 export default function DatasetTrain({ user }: DatasetTrainProps) {
+  const trainingContextLabel = user.username || 'User';
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [uploadData, setUploadData] = useState<UploadResponse | null>(null);
@@ -122,7 +124,7 @@ export default function DatasetTrain({ user }: DatasetTrainProps) {
           <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm space-y-6">
             <div>
               <h3 className="text-lg font-bold text-slate-900">Upload Dataset</h3>
-              <p className="text-xs text-slate-400 mt-0.5">Upload a CSV file containing social media posts and labels to train custom NLP models.</p>
+              <p className="text-xs text-slate-400 mt-0.5">Upload a CSV file containing social media posts and labels to train custom NLP models for {trainingContextLabel}.</p>
             </div>
 
             {error && (

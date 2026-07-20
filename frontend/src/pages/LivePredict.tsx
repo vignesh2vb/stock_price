@@ -4,9 +4,7 @@ import {
   Sparkles, 
   Brain, 
   RefreshCw, 
-  ArrowRight,
   Code,
-  FileText,
   Trash2
 } from 'lucide-react';
 
